@@ -133,10 +133,10 @@ export function ResumeUploadModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-      <div className="w-full max-w-lg rounded-xl bg-white border border-zinc-200 shadow-2xl overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-zinc-100">
+      <div className="w-full max-w-lg rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 shadow-2xl overflow-hidden">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-zinc-100 dark:border-zinc-800">
           <div>
-            <h2 className="text-sm font-semibold text-zinc-900">Upload Resume to Redesign</h2>
+            <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Upload Resume to Redesign</h2>
             <p className="text-xs text-zinc-500 mt-0.5">
               {engineMode === "local"
                 ? "Instant offline parser (zero API calls, never rate-limited)."
@@ -154,9 +154,9 @@ export function ResumeUploadModal({
 
         <div className="p-5 space-y-4">
           {/* Engine Mode Selector */}
-          <div className="flex items-center justify-between rounded-lg border border-zinc-200 bg-zinc-50/80 px-3 py-2 text-xs">
+          <div className="flex items-center justify-between rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-950 px-3 py-2 text-xs">
             <span className="text-zinc-600 font-medium">Parsing engine</span>
-            <div className="inline-flex rounded-md bg-zinc-200/70 p-0.5 text-[11px] font-medium">
+            <div className="inline-flex rounded-md bg-zinc-200/70 dark:bg-zinc-800 p-0.5 text-[11px] font-medium">
               <button
                 type="button"
                 onClick={() => onChangeEngineMode("local")}
@@ -183,7 +183,7 @@ export function ResumeUploadModal({
           </div>
 
           {/* Mode Tabs */}
-          <div className="flex rounded-lg bg-zinc-100 p-1 text-xs font-medium">
+          <div className="flex rounded-lg bg-zinc-100 dark:bg-zinc-800 p-1 text-xs font-medium">
             <button
               type="button"
               onClick={() => setMode("file")}
@@ -267,12 +267,12 @@ export function ResumeUploadModal({
               value={rawText}
               onChange={(e) => setRawText(e.target.value)}
               placeholder="Paste your existing resume content here..."
-              className="w-full rounded-lg border border-zinc-200 p-3 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 p-3 text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:border-zinc-900 dark:focus:border-zinc-400 focus:outline-none"
             />
           )}
 
           {/* Import Target Toggle */}
-          <div className="flex items-center justify-between rounded-lg border border-zinc-200 bg-zinc-50/70 px-3 py-2 text-xs">
+          <div className="flex items-center justify-between rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950 px-3 py-2 text-xs">
             <span className="text-zinc-600 font-medium">Import destination</span>
             <div className="flex items-center gap-3">
               <label className="flex items-center gap-1.5 cursor-pointer text-zinc-800">
@@ -334,7 +334,7 @@ export function ResumeUploadModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-md border border-zinc-200 px-3.5 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-50"
+              className="rounded-md border border-zinc-200 dark:border-zinc-700 px-3.5 py-2 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800"
             >
               Cancel
             </button>
@@ -342,7 +342,7 @@ export function ResumeUploadModal({
               type="button"
               disabled={loading}
               onClick={handleSubmit}
-              className="flex items-center gap-2 rounded-md bg-zinc-900 px-4 py-2 text-xs font-medium text-white hover:bg-zinc-800 disabled:opacity-50"
+              className="flex items-center gap-2 rounded-md bg-zinc-900 dark:bg-zinc-100 px-4 py-2 text-xs font-medium text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 disabled:opacity-50"
             >
               {loading ? (
                 <>
@@ -548,10 +548,10 @@ export function ReferenceUploadModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-      <div className="w-full max-w-lg rounded-xl bg-white border border-zinc-200 shadow-2xl overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-zinc-100">
+      <div className="w-full max-w-lg rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 shadow-2xl overflow-hidden">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-zinc-100 dark:border-zinc-800">
           <div>
-            <h2 className="text-sm font-semibold text-zinc-900">Match Reference UI Design</h2>
+            <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Match Reference UI Design</h2>
             <p className="text-xs text-zinc-500 mt-0.5">
               Upload a screenshot or image — or press{" "}
               <kbd className="rounded border border-zinc-200 bg-zinc-50 px-1 py-0.5 text-[10px] font-mono">
@@ -571,9 +571,9 @@ export function ReferenceUploadModal({
 
         <div className="p-5 space-y-4">
           {/* Engine Mode Selector */}
-          <div className="flex items-center justify-between rounded-lg border border-zinc-200 bg-zinc-50/80 px-3 py-2 text-xs">
+          <div className="flex items-center justify-between rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-950 px-3 py-2 text-xs">
             <span className="text-zinc-600 font-medium">Analysis engine</span>
-            <div className="inline-flex rounded-md bg-zinc-200/70 p-0.5 text-[11px] font-medium">
+            <div className="inline-flex rounded-md bg-zinc-200/70 dark:bg-zinc-800 p-0.5 text-[11px] font-medium">
               <button
                 type="button"
                 onClick={() => onChangeEngineMode("local")}
@@ -663,10 +663,10 @@ export function ReferenceUploadModal({
           </div>
 
           {/* Apply Scope Selector: Layout + Colors vs Layout Only */}
-          <div className="rounded-lg border border-zinc-200 bg-zinc-50/80 p-3 space-y-2.5">
+          <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-950 p-3 space-y-2.5">
             <div className="flex items-center justify-between text-xs">
               <span className="font-medium text-zinc-700">What to apply from reference</span>
-              <div className="inline-flex rounded-md bg-zinc-200/70 p-0.5 text-[11px] font-medium">
+              <div className="inline-flex rounded-md bg-zinc-200/70 dark:bg-zinc-800 p-0.5 text-[11px] font-medium">
                 <button
                   type="button"
                   onClick={() => setApplyScope("layout-and-colors")}
@@ -752,7 +752,7 @@ export function ReferenceUploadModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-md border border-zinc-200 px-3.5 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-50"
+              className="rounded-md border border-zinc-200 dark:border-zinc-700 px-3.5 py-2 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800"
             >
               Cancel
             </button>
@@ -760,7 +760,7 @@ export function ReferenceUploadModal({
               type="button"
               disabled={loading || !selectedFile}
               onClick={handleAnalyze}
-              className="flex items-center gap-2 rounded-md bg-zinc-900 px-4 py-2 text-xs font-medium text-white hover:bg-zinc-800 disabled:opacity-50"
+              className="flex items-center gap-2 rounded-md bg-zinc-900 dark:bg-zinc-100 px-4 py-2 text-xs font-medium text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 disabled:opacity-50"
             >
               {loading ? (
                 <>

@@ -127,7 +127,7 @@ async function getCroppedDataUrl(imageSrc: string, pixelCrop: Area): Promise<str
   return canvas.toDataURL("image/jpeg", 0.92);
 }
 
-const labelCls = "block text-[11px] font-medium uppercase tracking-wider text-zinc-500 mb-1.5";
+const labelCls = "block text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5";
 
 export function PhotoEditor({
   design,
@@ -180,10 +180,10 @@ export function PhotoEditor({
 
   return (
     <div className="space-y-5 pb-10">
-      <div className="rounded-lg border border-zinc-200 bg-white p-4 space-y-4">
+      <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-xs font-semibold text-zinc-900">Profile Photo</div>
+            <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">Profile Photo</div>
             <p className="text-[11px] text-zinc-500 mt-0.5">
               Upload, crop, and style a headshot. Shape mask is preserved in both PDF &amp; Word.
             </p>
@@ -208,7 +208,7 @@ export function PhotoEditor({
 
         <div className="flex items-center gap-4">
           <div
-            className="w-20 h-20 bg-zinc-100 border border-zinc-200 flex items-center justify-center overflow-hidden shrink-0"
+            className="w-20 h-20 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center overflow-hidden shrink-0"
             style={{
               borderRadius:
                 design.photo.shape === "circle"
@@ -240,7 +240,7 @@ export function PhotoEditor({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="w-full flex items-center justify-center gap-1.5 rounded-md bg-zinc-900 px-3 py-2 text-xs font-medium text-white hover:bg-zinc-800 transition-colors"
+              className="w-full flex items-center justify-center gap-1.5 rounded-md bg-zinc-900 dark:bg-zinc-100 px-3 py-2 text-xs font-medium text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
             >
               <Upload className="w-3.5 h-3.5" />
               {photoDataUrl ? "Replace Photo" : "Upload Photo"}
@@ -275,8 +275,8 @@ export function PhotoEditor({
       </div>
 
       {/* Photo Styling Options */}
-      <div className="rounded-lg border border-zinc-200 bg-white p-4 space-y-3.5">
-        <div className="text-xs font-semibold text-zinc-900">Photo Styling</div>
+      <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-3.5">
+        <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">Photo Styling</div>
 
         <div>
           <label className={labelCls}>Shape</label>
@@ -299,8 +299,8 @@ export function PhotoEditor({
                 }
                 className={`rounded-md border py-1.5 text-xs font-medium transition-colors ${
                   design.photo.shape === shape
-                    ? "border-zinc-900 bg-zinc-900 text-white"
-                    : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-400"
+                    ? "border-zinc-900 dark:border-zinc-100 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900"
+                    : "border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400"
                 }`}
               >
                 {label}
@@ -330,8 +330,8 @@ export function PhotoEditor({
                 }
                 className={`rounded-md border py-1.5 text-xs font-medium transition-colors ${
                   design.photo.placement === placement
-                    ? "border-zinc-900 bg-zinc-900 text-white"
-                    : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-400"
+                    ? "border-zinc-900 dark:border-zinc-100 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900"
+                    : "border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400"
                 }`}
               >
                 {label}
@@ -361,7 +361,7 @@ export function PhotoEditor({
           />
         </div>
 
-        <label className="flex items-center gap-2 text-xs text-zinc-700 cursor-pointer">
+        <label className="flex items-center gap-2 text-xs text-zinc-700 dark:text-zinc-300 cursor-pointer">
           <input
             type="checkbox"
             checked={design.photo.border}
@@ -380,9 +380,11 @@ export function PhotoEditor({
       {/* Interactive Crop Modal */}
       {rawImageSrc && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-          <div className="w-full max-w-md rounded-xl bg-white shadow-2xl overflow-hidden border border-zinc-200">
-            <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-100">
-              <span className="text-sm font-semibold text-zinc-900">Crop Profile Photo</span>
+          <div className="w-full max-w-md rounded-xl bg-white dark:bg-zinc-900 shadow-2xl overflow-hidden border border-zinc-200 dark:border-zinc-700">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-100 dark:border-zinc-800">
+              <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                Crop Profile Photo
+              </span>
               <button
                 type="button"
                 onClick={() => setRawImageSrc(null)}

@@ -34,6 +34,7 @@ import { ContentEditor } from "@/components/editor/ContentEditor";
 import { DesignEditor } from "@/components/editor/DesignEditor";
 import { PhotoEditor, renderShapedPhotoForWord } from "@/components/editor/PhotoEditor";
 import { TemplateGalleryModal } from "@/components/templates/TemplateGalleryModal";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import {
   ResumeUploadModal,
   ReferenceUploadModal,
@@ -594,14 +595,14 @@ function StudioInner() {
 
   if (!hydrated) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#FAFAFA] text-zinc-500 text-xs">
+      <div className="min-h-screen flex items-center justify-center bg-[#FAFAFA] dark:bg-zinc-950 text-zinc-500 dark:text-zinc-400 text-xs">
         Loading minimalist studio...
       </div>
     );
   }
 
   return (
-    <div className="h-screen flex flex-col bg-[#F5F5F6] overflow-hidden">
+    <div className="h-screen flex flex-col bg-[#F5F5F6] dark:bg-zinc-950 overflow-hidden transition-colors">
       {/* Hidden JSON Backup Import Input */}
       <input
         ref={backupInputRef}
@@ -615,11 +616,11 @@ function StudioInner() {
       />
 
       {/* Top Studio Bar */}
-      <header className="h-14 shrink-0 bg-white border-b border-zinc-200 px-4 flex items-center justify-between gap-3 z-20">
+      <header className="h-14 shrink-0 bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 px-4 flex items-center justify-between gap-3 z-20">
         <div className="flex items-center gap-2.5 min-w-0">
           <Link
             href="/"
-            className="w-7 h-7 rounded-md bg-zinc-900 text-white text-xs font-bold flex items-center justify-center shrink-0"
+            className="w-7 h-7 rounded-md bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-bold flex items-center justify-center shrink-0"
             title="Back to home"
           >
             K
@@ -630,15 +631,15 @@ function StudioInner() {
             <button
               type="button"
               onClick={() => setShowDraftMenu((v) => !v)}
-              className="flex items-center gap-1.5 rounded-md border border-zinc-200 bg-zinc-50/70 hover:bg-zinc-100 px-2.5 py-1.5 text-xs font-medium text-zinc-800 max-w-[210px]"
+              className="flex items-center gap-1.5 rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800/80 hover:bg-zinc-100 dark:hover:bg-zinc-800 px-2.5 py-1.5 text-xs font-medium text-zinc-800 dark:text-zinc-200 max-w-[200px]"
             >
               <span className="truncate">{activeDraft.title}</span>
               <ChevronDown className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
             </button>
 
             {showDraftMenu && (
-              <div className="absolute left-0 mt-1.5 w-64 rounded-lg border border-zinc-200 bg-white shadow-lg py-1.5 z-40">
-                <div className="px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+              <div className="absolute left-0 mt-1.5 w-64 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 shadow-lg py-1.5 z-40">
+                <div className="px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
                   Local Drafts
                 </div>
                 <div className="max-h-48 overflow-y-auto">
@@ -650,8 +651,10 @@ function StudioInner() {
                         setActiveId(d.id);
                         setShowDraftMenu(false);
                       }}
-                      className={`w-full flex items-center justify-between px-3 py-1.5 text-left text-xs hover:bg-zinc-50 ${
-                        d.id === activeId ? "font-semibold text-zinc-900" : "text-zinc-600"
+                      className={`w-full flex items-center justify-between px-3 py-1.5 text-left text-xs hover:bg-zinc-50 dark:hover:bg-zinc-800 ${
+                        d.id === activeId
+                          ? "font-semibold text-zinc-900 dark:text-white"
+                          : "text-zinc-600 dark:text-zinc-400"
                       }`}
                     >
                       <span className="truncate">{d.title}</span>
@@ -659,32 +662,32 @@ function StudioInner() {
                     </button>
                   ))}
                 </div>
-                <div className="border-t border-zinc-100 mt-1 pt-1 px-1.5 flex flex-col gap-0.5">
+                <div className="border-t border-zinc-100 dark:border-zinc-800 mt-1 pt-1 px-1.5 flex flex-col gap-0.5">
                   <button
                     type="button"
                     onClick={createNewDraft}
-                    className="flex items-center gap-2 rounded px-2 py-1.5 text-xs text-zinc-700 hover:bg-zinc-50"
+                    className="flex items-center gap-2 rounded px-2 py-1.5 text-xs text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800"
                   >
                     <Plus className="w-3.5 h-3.5" /> New Draft
                   </button>
                   <button
                     type="button"
                     onClick={duplicateDraft}
-                    className="flex items-center gap-2 rounded px-2 py-1.5 text-xs text-zinc-700 hover:bg-zinc-50"
+                    className="flex items-center gap-2 rounded px-2 py-1.5 text-xs text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800"
                   >
                     <Copy className="w-3.5 h-3.5" /> Duplicate Current
                   </button>
                   <button
                     type="button"
                     onClick={handleExportBackupJson}
-                    className="flex items-center gap-2 rounded px-2 py-1.5 text-xs text-zinc-700 hover:bg-zinc-50"
+                    className="flex items-center gap-2 rounded px-2 py-1.5 text-xs text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800"
                   >
                     <HardDriveDownload className="w-3.5 h-3.5" /> Export Backup (.json)
                   </button>
                   <button
                     type="button"
                     onClick={() => backupInputRef.current?.click()}
-                    className="flex items-center gap-2 rounded px-2 py-1.5 text-xs text-zinc-700 hover:bg-zinc-50"
+                    className="flex items-center gap-2 rounded px-2 py-1.5 text-xs text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800"
                   >
                     <HardDriveUpload className="w-3.5 h-3.5" /> Import Backup (.json)
                   </button>
@@ -692,7 +695,7 @@ function StudioInner() {
                     <button
                       type="button"
                       onClick={deleteCurrentDraft}
-                      className="flex items-center gap-2 rounded px-2 py-1.5 text-xs text-red-600 hover:bg-red-50"
+                      className="flex items-center gap-2 rounded px-2 py-1.5 text-xs text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50"
                     >
                       <Trash2 className="w-3.5 h-3.5" /> Delete Current
                     </button>
@@ -703,12 +706,12 @@ function StudioInner() {
           </div>
 
           {/* Undo / Redo */}
-          <div className="hidden sm:flex items-center rounded-md border border-zinc-200 bg-white p-0.5">
+          <div className="hidden sm:flex items-center rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-0.5">
             <button
               type="button"
               disabled={undoStack.length === 0}
               onClick={handleUndo}
-              className="p-1 text-zinc-600 hover:text-zinc-900 disabled:opacity-30"
+              className="p-1 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white disabled:opacity-30"
               title="Undo (Ctrl+Z)"
             >
               <Undo2 className="w-3.5 h-3.5" />
@@ -717,7 +720,7 @@ function StudioInner() {
               type="button"
               disabled={redoStack.length === 0}
               onClick={handleRedo}
-              className="p-1 text-zinc-600 hover:text-zinc-900 disabled:opacity-30"
+              className="p-1 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white disabled:opacity-30"
               title="Redo (Ctrl+Y)"
             >
               <Redo2 className="w-3.5 h-3.5" />
@@ -728,7 +731,7 @@ function StudioInner() {
         {/* Center Actions + Engine Toggle */}
         <div className="hidden lg:flex items-center gap-2">
           <div
-            className="inline-flex items-center rounded-md border border-zinc-200 bg-zinc-100/80 p-0.5 text-[11px] font-medium"
+            className="inline-flex items-center rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-100/80 dark:bg-zinc-800 p-0.5 text-[11px] font-medium"
             title="Switch between instant offline Local Mode (no API) and Gemini AI Mode"
           >
             <button
@@ -736,8 +739,8 @@ function StudioInner() {
               onClick={() => handleChangeEngineMode("local")}
               className={`inline-flex items-center gap-1 rounded px-2 py-1 transition-colors ${
                 engineMode === "local"
-                  ? "bg-white text-zinc-900 shadow-xs"
-                  : "text-zinc-500 hover:text-zinc-800"
+                  ? "bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white shadow-xs"
+                  : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200"
               }`}
             >
               <Cpu className="w-3 h-3" /> Local
@@ -747,8 +750,8 @@ function StudioInner() {
               onClick={() => handleChangeEngineMode("ai")}
               className={`inline-flex items-center gap-1 rounded px-2 py-1 transition-colors ${
                 engineMode === "ai"
-                  ? "bg-white text-zinc-900 shadow-xs"
-                  : "text-zinc-500 hover:text-zinc-800"
+                  ? "bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white shadow-xs"
+                  : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200"
               }`}
             >
               <Sparkles className="w-3 h-3" /> AI
@@ -758,7 +761,7 @@ function StudioInner() {
           <button
             type="button"
             onClick={() => setShowTemplateGallery(true)}
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-900 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-zinc-800 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-900 dark:border-zinc-100 bg-zinc-900 dark:bg-zinc-100 px-3 py-1.5 text-xs font-medium text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
           >
             <LayoutGrid className="w-3.5 h-3.5" />
             Choose Resumes
@@ -766,7 +769,7 @@ function StudioInner() {
           <button
             type="button"
             onClick={() => setShowResumeModal(true)}
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 hover:border-zinc-400 hover:text-zinc-900 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors"
           >
             <Upload className="w-3.5 h-3.5" />
             Upload Resume
@@ -774,19 +777,21 @@ function StudioInner() {
           <button
             type="button"
             onClick={() => setShowReferenceModal(true)}
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 hover:border-zinc-400 hover:text-zinc-900 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors"
           >
             <Sparkles className="w-3.5 h-3.5" />
             Match Reference
           </button>
         </div>
 
-        {/* Right Export Buttons */}
+        {/* Right Theme + Export Buttons */}
         <div className="flex items-center gap-2">
+          <ThemeToggle />
+
           <Link
             href="/print"
             target="_blank"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-600 hover:text-zinc-900 hover:border-zinc-400 transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:border-zinc-400 dark:hover:border-zinc-500 transition-colors"
             title="Open clean print preview"
           >
             <Printer className="w-3.5 h-3.5" />
@@ -796,7 +801,7 @@ function StudioInner() {
             type="button"
             disabled={exportingDocx}
             onClick={handleExportDocx}
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-800 hover:border-zinc-400 hover:bg-zinc-50 disabled:opacity-50 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-800 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-zinc-500 hover:bg-zinc-50 dark:hover:bg-zinc-800 disabled:opacity-50 transition-colors"
           >
             {exportingDocx ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -810,7 +815,7 @@ function StudioInner() {
             type="button"
             disabled={exportingPdf}
             onClick={handleExportPdf}
-            className="inline-flex items-center gap-1.5 rounded-md bg-zinc-900 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-zinc-800 disabled:opacity-50 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-md bg-zinc-900 dark:bg-zinc-100 px-3.5 py-1.5 text-xs font-medium text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 disabled:opacity-50 transition-colors"
           >
             {exportingPdf ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -825,9 +830,9 @@ function StudioInner() {
       {/* Main Split Workspace */}
       <div className="flex-1 flex min-h-0">
         {/* Left Editor Panel */}
-        <aside className="w-full md:w-[390px] lg:w-[420px] shrink-0 bg-[#FAFAFA] border-r border-zinc-200 flex flex-col min-h-0">
-          <div className="px-3 pt-3 pb-2 bg-white border-b border-zinc-200">
-            <div className="grid grid-cols-3 gap-1 rounded-lg bg-zinc-100 p-1">
+        <aside className="w-full md:w-[390px] lg:w-[420px] shrink-0 bg-[#FAFAFA] dark:bg-zinc-950 border-r border-zinc-200 dark:border-zinc-800 flex flex-col min-h-0">
+          <div className="px-3 pt-3 pb-2 bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800">
+            <div className="grid grid-cols-3 gap-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 p-1">
               {(
                 [
                   ["content", "Content", FileText],
@@ -841,8 +846,8 @@ function StudioInner() {
                   onClick={() => setActiveTab(id)}
                   className={`flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-medium transition-all ${
                     activeTab === id
-                      ? "bg-white text-zinc-900 shadow-xs"
-                      : "text-zinc-500 hover:text-zinc-800"
+                      ? "bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white shadow-xs"
+                      : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200"
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -855,21 +860,21 @@ function StudioInner() {
               <button
                 type="button"
                 onClick={() => setShowTemplateGallery(true)}
-                className="flex-1 inline-flex items-center justify-center gap-1 rounded-md bg-zinc-900 py-1.5 text-[11px] font-medium text-white"
+                className="flex-1 inline-flex items-center justify-center gap-1 rounded-md bg-zinc-900 dark:bg-zinc-100 py-1.5 text-[11px] font-medium text-white dark:text-zinc-900"
               >
                 <LayoutGrid className="w-3 h-3" /> Choose Resumes
               </button>
               <button
                 type="button"
                 onClick={() => setShowResumeModal(true)}
-                className="flex-1 inline-flex items-center justify-center gap-1 rounded-md border border-zinc-200 py-1.5 text-[11px] font-medium text-zinc-700"
+                className="flex-1 inline-flex items-center justify-center gap-1 rounded-md border border-zinc-200 dark:border-zinc-700 py-1.5 text-[11px] font-medium text-zinc-700 dark:text-zinc-300"
               >
                 <Upload className="w-3 h-3" /> Upload
               </button>
               <button
                 type="button"
                 onClick={() => setShowReferenceModal(true)}
-                className="flex-1 inline-flex items-center justify-center gap-1 rounded-md border border-zinc-200 py-1.5 text-[11px] font-medium text-zinc-700"
+                className="flex-1 inline-flex items-center justify-center gap-1 rounded-md border border-zinc-200 dark:border-zinc-700 py-1.5 text-[11px] font-medium text-zinc-700 dark:text-zinc-300"
               >
                 <Sparkles className="w-3 h-3" /> Reference
               </button>
@@ -911,19 +916,21 @@ function StudioInner() {
         </aside>
 
         {/* Right Live Preview Canvas */}
-        <section className="hidden md:flex flex-1 flex-col min-w-0 min-h-0">
+        <section className="hidden md:flex flex-1 flex-col min-w-0 min-h-0 bg-[#F2F2F4] dark:bg-[#0D0D10]">
           {/* Canvas Toolbar */}
-          <div className="h-10 shrink-0 px-4 bg-[#F5F5F6] border-b border-zinc-200/80 flex items-center justify-between text-xs text-zinc-500">
+          <div className="h-10 shrink-0 px-4 bg-[#F5F5F6] dark:bg-zinc-900/90 border-b border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="font-medium text-zinc-700 truncate">{activeDraft.design.name}</span>
+              <span className="font-medium text-zinc-700 dark:text-zinc-200 truncate">
+                {activeDraft.design.name}
+              </span>
               <span>·</span>
               <span>{activeDraft.design.pageSize}</span>
               <span>·</span>
               <span
                 className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium ${
                   pageCount <= 1
-                    ? "bg-emerald-50 text-emerald-700 border border-emerald-200/80"
-                    : "bg-amber-50 text-amber-800 border border-amber-200"
+                    ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/70"
+                    : "bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70"
                 }`}
               >
                 {pageCount === 1 ? "1 page" : `${pageCount} pages`}
@@ -932,7 +939,7 @@ function StudioInner() {
                 <button
                   type="button"
                   onClick={handleAutoFitOnePage}
-                  className="inline-flex items-center gap-1 rounded-md border border-zinc-300 bg-white px-2 py-0.5 text-[11px] font-medium text-zinc-800 hover:border-zinc-900 transition-colors"
+                  className="inline-flex items-center gap-1 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-2 py-0.5 text-[11px] font-medium text-zinc-800 dark:text-zinc-200 hover:border-zinc-900 dark:hover:border-zinc-400 transition-colors"
                   title="Tighten density and font size to fit neatly on 1 page"
                 >
                   <Minimize2 className="w-3 h-3" />
@@ -948,8 +955,8 @@ function StudioInner() {
                   onClick={() => setShowReferenceCompare((v) => !v)}
                   className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-medium transition-colors ${
                     showReferenceCompare
-                      ? "bg-zinc-900 text-white"
-                      : "bg-white border border-zinc-200 text-zinc-700 hover:border-zinc-400"
+                      ? "bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900"
+                      : "bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:border-zinc-400"
                   }`}
                 >
                   <Columns2 className="w-3 h-3" />
@@ -957,22 +964,22 @@ function StudioInner() {
                 </button>
               )}
 
-              <div className="flex items-center gap-1 bg-white border border-zinc-200 rounded-md px-1.5 py-0.5">
+              <div className="flex items-center gap-1 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-md px-1.5 py-0.5">
                 <button
                   type="button"
                   onClick={() => setZoom((z) => Math.max(0.5, Number((z - 0.08).toFixed(2))))}
-                  className="p-0.5 text-zinc-500 hover:text-zinc-900"
+                  className="p-0.5 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
                   title="Zoom out"
                 >
                   <ZoomOut className="w-3.5 h-3.5" />
                 </button>
-                <span className="w-10 text-center text-[11px] font-medium text-zinc-700">
+                <span className="w-10 text-center text-[11px] font-medium text-zinc-700 dark:text-zinc-200">
                   {Math.round(zoom * 100)}%
                 </span>
                 <button
                   type="button"
                   onClick={() => setZoom((z) => Math.min(1.15, Number((z + 0.08).toFixed(2))))}
-                  className="p-0.5 text-zinc-500 hover:text-zinc-900"
+                  className="p-0.5 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
                   title="Zoom in"
                 >
                   <ZoomIn className="w-3.5 h-3.5" />
@@ -989,10 +996,10 @@ function StudioInner() {
                   className="space-y-2 shrink-0"
                   style={{ width: `${Math.round(pageWidth * zoom * 0.72)}px` }}
                 >
-                  <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+                  <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                     Reference Design
                   </div>
-                  <div className="rounded-lg border border-zinc-200 bg-white p-2 shadow-sm">
+                  <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-2 shadow-sm">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={referenceImageDataUrl}
@@ -1005,7 +1012,7 @@ function StudioInner() {
 
               <div className="space-y-2">
                 {showReferenceCompare && referenceImageDataUrl && (
-                  <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+                  <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                     Your Redesigned Resume (click any section to edit)
                   </div>
                 )}
@@ -1052,7 +1059,7 @@ function StudioInner() {
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 rounded-lg bg-zinc-900 px-4 py-2.5 text-xs font-medium text-white shadow-xl border border-zinc-800">
+        <div className="fixed bottom-5 right-5 z-50 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-4 py-2.5 text-xs font-medium text-white dark:text-zinc-900 shadow-xl border border-zinc-800 dark:border-zinc-200">
           {toast}
         </div>
       )}

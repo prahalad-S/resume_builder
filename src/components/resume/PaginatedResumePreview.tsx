@@ -200,11 +200,11 @@ export function PaginatedResumePreview({
         {slices.map((slice, pageIdx) => (
           <div key={pageIdx} className="flex flex-col gap-2">
             {/* Artboard Page Header */}
-            <div className="flex items-center justify-between px-0.5 text-[11px] font-medium text-zinc-500">
+            <div className="flex items-center justify-between px-0.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
               <span>
                 Page {pageIdx + 1} of {slices.length}
               </span>
-              <span className="text-[10px] text-zinc-400">
+              <span className="text-[10px] text-zinc-400 dark:text-zinc-500">
                 {design.pageSize} Artboard
               </span>
             </div>
@@ -217,7 +217,7 @@ export function PaginatedResumePreview({
               }}
             >
               <div
-                className="relative overflow-hidden shadow-[0_14px_42px_-14px_rgba(0,0,0,0.2)] ring-1 ring-zinc-300/80"
+                className="relative overflow-hidden shadow-[0_14px_42px_-14px_rgba(0,0,0,0.2)] dark:shadow-[0_18px_50px_-14px_rgba(0,0,0,0.7)] ring-1 ring-zinc-300/80 dark:ring-zinc-700/80"
                 style={{
                   width: `${dims.width}px`,
                   height: `${dims.height}px`,

@@ -69,9 +69,9 @@ const SECTION_LABELS: Record<SectionId, string> = {
 };
 
 const SESSION_KEY_STORAGE = "kanso_session_gemini_key";
-const labelCls = "block text-[11px] font-medium uppercase tracking-wider text-zinc-500 mb-1.5";
+const labelCls = "block text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5";
 const selectCls =
-  "w-full rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-xs text-zinc-900 focus:border-zinc-900 focus:outline-none";
+  "w-full rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-900 dark:text-zinc-100 focus:border-zinc-900 dark:focus:border-zinc-400 focus:outline-none";
 
 export function DesignEditor({
   design,
@@ -281,9 +281,9 @@ export function DesignEditor({
   return (
     <div className="space-y-5 pb-10">
       {/* Match Reference Design CTA */}
-      <div className="rounded-lg border border-zinc-200 bg-white p-3.5 space-y-2.5">
+      <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 space-y-2.5">
         <div>
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-900">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
             <Sparkles className="w-3.5 h-3.5 text-zinc-700" />
             Match Reference UI Design
           </div>
@@ -294,7 +294,7 @@ export function DesignEditor({
         </div>
 
         {referenceImageDataUrl && (
-          <div className="rounded-md border border-zinc-200 bg-zinc-50 p-2.5 space-y-2.5">
+          <div className="rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-2.5 space-y-2.5">
             <div className="flex items-center gap-2.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -342,7 +342,7 @@ export function DesignEditor({
         )}
 
         {design.extractedNotes && (
-          <p className="text-[11px] text-zinc-600 bg-zinc-50 border border-zinc-100 rounded px-2.5 py-1.5">
+          <p className="text-[11px] text-zinc-600 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800 rounded px-2.5 py-1.5">
             <span className="font-medium text-zinc-800">Style notes:</span> {design.extractedNotes}
           </p>
         )}
@@ -361,9 +361,9 @@ export function DesignEditor({
       </div>
 
       {/* Natural-Language Refine Style Box */}
-      <div className="rounded-lg border border-zinc-200 bg-white p-3.5 space-y-2.5">
+      <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 space-y-2.5">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-900">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
             <Wand2 className="w-3.5 h-3.5 text-zinc-700" />
             Quick Style Tweaks
           </div>
@@ -379,7 +379,7 @@ export function DesignEditor({
               if (e.key === "Enter" && !refining) handleRefineStyle();
             }}
             placeholder='e.g. "Dark navy sidebar, add icons, tighter spacing"'
-            className="flex-1 rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none"
+            className="flex-1 rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-zinc-900 dark:focus:border-zinc-400 focus:outline-none"
           />
           <button
             type="button"
@@ -398,7 +398,7 @@ export function DesignEditor({
               type="button"
               disabled={refining}
               onClick={() => handleRefineStyle(chip)}
-              className="rounded-full border border-zinc-200 bg-zinc-50 hover:border-zinc-400 hover:bg-zinc-100 px-2 py-0.5 text-[10px] text-zinc-600 transition-colors text-left"
+              className="rounded-full border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-700 px-2 py-0.5 text-[10px] text-zinc-600 dark:text-zinc-300 transition-colors text-left"
             >
               {chip}
             </button>
@@ -426,12 +426,12 @@ export function DesignEditor({
                 onClick={() => applyPreset(preset)}
                 className={`text-left rounded-lg border p-2.5 transition-all ${
                   active
-                    ? "border-zinc-900 bg-zinc-900/[0.03] ring-1 ring-zinc-900"
-                    : "border-zinc-200 bg-white hover:border-zinc-400"
+                    ? "border-zinc-900 dark:border-zinc-100 bg-zinc-900/[0.03] dark:bg-zinc-100/[0.06] ring-1 ring-zinc-900 dark:ring-zinc-100"
+                    : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-zinc-400 dark:hover:border-zinc-600"
                 }`}
               >
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-xs font-semibold text-zinc-900">{preset.name}</span>
+                  <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">{preset.name}</span>
                   {active && <Check className="w-3.5 h-3.5 text-zinc-900 shrink-0" />}
                 </div>
                 <div className="flex items-center gap-1.5 mt-1.5">
@@ -455,8 +455,8 @@ export function DesignEditor({
       </div>
 
       {/* Layout & Page */}
-      <div className="rounded-lg border border-zinc-200 bg-white p-3.5 space-y-3">
-        <div className="text-xs font-semibold text-zinc-900">Layout &amp; Spacing</div>
+      <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 space-y-3">
+        <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">Layout &amp; Spacing</div>
 
         <div className="grid grid-cols-2 gap-2.5">
           <div className="col-span-2">
@@ -526,8 +526,8 @@ export function DesignEditor({
       </div>
 
       {/* Colors */}
-      <div className="rounded-lg border border-zinc-200 bg-white p-3.5 space-y-3">
-        <div className="text-xs font-semibold text-zinc-900">Color Palette</div>
+      <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 space-y-3">
+        <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">Color Palette</div>
 
         <div>
           <label className={labelCls}>Accent Quick Swatches</label>
@@ -564,7 +564,7 @@ export function DesignEditor({
         <div className="grid grid-cols-2 gap-2.5">
           <div>
             <label className={labelCls}>Accent</label>
-            <div className="flex items-center gap-2 rounded-md border border-zinc-200 px-2 py-1">
+            <div className="flex items-center gap-2 rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2 py-1">
               <input
                 type="color"
                 value={design.palette.accent}
@@ -583,7 +583,7 @@ export function DesignEditor({
 
           <div>
             <label className={labelCls}>Sidebar Bg</label>
-            <div className="flex items-center gap-2 rounded-md border border-zinc-200 px-2 py-1">
+            <div className="flex items-center gap-2 rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2 py-1">
               <input
                 type="color"
                 value={design.palette.sidebarBackground}
@@ -601,7 +601,7 @@ export function DesignEditor({
             design.header.style === "full-bleed-banner") && (
             <div>
               <label className={labelCls}>Banner Bg</label>
-              <div className="flex items-center gap-2 rounded-md border border-zinc-200 px-2 py-1">
+              <div className="flex items-center gap-2 rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2 py-1">
                 <input
                   type="color"
                   value={design.palette.headerBackground}
@@ -617,7 +617,7 @@ export function DesignEditor({
 
           <div>
             <label className={labelCls}>Primary Text</label>
-            <div className="flex items-center gap-2 rounded-md border border-zinc-200 px-2 py-1">
+            <div className="flex items-center gap-2 rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2 py-1">
               <input
                 type="color"
                 value={design.palette.textPrimary}
@@ -638,7 +638,7 @@ export function DesignEditor({
 
           <div>
             <label className={labelCls}>Dividers</label>
-            <div className="flex items-center gap-2 rounded-md border border-zinc-200 px-2 py-1">
+            <div className="flex items-center gap-2 rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2 py-1">
               <input
                 type="color"
                 value={design.palette.divider}
@@ -658,8 +658,8 @@ export function DesignEditor({
       </div>
 
       {/* Typography */}
-      <div className="rounded-lg border border-zinc-200 bg-white p-3.5 space-y-3">
-        <div className="text-xs font-semibold text-zinc-900">Typography</div>
+      <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 space-y-3">
+        <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">Typography</div>
         <div className="grid grid-cols-2 gap-2.5">
           <div>
             <label className={labelCls}>Heading Font</label>
@@ -743,7 +743,7 @@ export function DesignEditor({
           </div>
         </div>
         <div className="flex flex-wrap gap-4 pt-0.5">
-          <label className="flex items-center gap-2 text-xs text-zinc-700 cursor-pointer">
+          <label className="flex items-center gap-2 text-xs text-zinc-700 dark:text-zinc-300 cursor-pointer">
             <input
               type="checkbox"
               checked={design.typography.sectionTitleUppercase}
@@ -757,7 +757,7 @@ export function DesignEditor({
             />
             Uppercase titles
           </label>
-          <label className="flex items-center gap-2 text-xs text-zinc-700 cursor-pointer">
+          <label className="flex items-center gap-2 text-xs text-zinc-700 dark:text-zinc-300 cursor-pointer">
             <input
               type="checkbox"
               checked={design.header.showContactIcons}
@@ -775,8 +775,8 @@ export function DesignEditor({
       </div>
 
       {/* Header & Visual Accents */}
-      <div className="rounded-lg border border-zinc-200 bg-white p-3.5 space-y-3">
-        <div className="text-xs font-semibold text-zinc-900">Header, Timelines &amp; Accents</div>
+      <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 space-y-3">
+        <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">Header, Timelines &amp; Accents</div>
         <div className="grid grid-cols-2 gap-2.5">
           {!isTwoCol && (
             <>
@@ -974,7 +974,7 @@ export function DesignEditor({
           </div>
         </div>
         <div className="flex flex-wrap gap-4 pt-1">
-          <label className="flex items-center gap-2 text-xs text-zinc-700 cursor-pointer">
+          <label className="flex items-center gap-2 text-xs text-zinc-700 dark:text-zinc-300 cursor-pointer">
             <input
               type="checkbox"
               checked={design.decorations.hideSummaryTitle}
@@ -988,7 +988,7 @@ export function DesignEditor({
             />
             Hide Summary heading
           </label>
-          <label className="flex items-center gap-2 text-xs text-zinc-700 cursor-pointer">
+          <label className="flex items-center gap-2 text-xs text-zinc-700 dark:text-zinc-300 cursor-pointer">
             <input
               type="checkbox"
               checked={design.decorations.subtitleItalic}
@@ -1006,8 +1006,8 @@ export function DesignEditor({
       </div>
 
       {/* Section Ordering & Visibility */}
-      <div className="rounded-lg border border-zinc-200 bg-white p-3.5 space-y-3">
-        <div className="text-xs font-semibold text-zinc-900">Section Order &amp; Placement</div>
+      <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 space-y-3">
+        <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">Section Order &amp; Placement</div>
 
         {(["main", ...(isTwoCol ? (["sidebar"] as const) : [])] as const).map((col) => (
           <div key={col} className="space-y-1.5">
@@ -1023,8 +1023,8 @@ export function DesignEditor({
                   key={secId}
                   className={`flex items-center justify-between rounded border px-2.5 py-1.5 text-xs ${
                     hidden
-                      ? "border-zinc-100 bg-zinc-50 text-zinc-400"
-                      : "border-zinc-200 bg-white text-zinc-800"
+                      ? "border-zinc-100 dark:border-zinc-800/60 bg-zinc-50 dark:bg-zinc-950 text-zinc-400 dark:text-zinc-600"
+                      : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-zinc-800 dark:text-zinc-200"
                   }`}
                 >
                   <span className={hidden ? "line-through" : "font-medium"}>

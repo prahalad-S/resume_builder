@@ -44,8 +44,8 @@ interface ContentEditorProps {
 const SESSION_KEY_STORAGE = "kanso_session_gemini_key";
 
 const inputCls =
-  "w-full rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none transition-colors";
-const labelCls = "block text-[11px] font-medium uppercase tracking-wider text-zinc-500 mb-1";
+  "w-full rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2.5 py-1.5 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-zinc-900 dark:focus:border-zinc-400 focus:outline-none transition-colors";
+const labelCls = "block text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1";
 
 function moveArrayItem<T>(list: T[], idx: number, dir: -1 | 1): T[] {
   const target = idx + dir;
@@ -71,17 +71,17 @@ function AccordionSection({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-lg border border-zinc-200/90 bg-white overflow-hidden">
+    <div className="rounded-lg border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
       <button
         type="button"
         onClick={onToggle}
-        className="w-full flex items-center justify-between px-3.5 py-2.5 text-left hover:bg-zinc-50 transition-colors"
+        className="w-full flex items-center justify-between px-3.5 py-2.5 text-left hover:bg-zinc-50 dark:hover:bg-zinc-800/70 transition-colors"
       >
-        <div className="flex items-center gap-2 text-sm font-medium text-zinc-900">
-          <span className="text-zinc-500">{icon}</span>
+        <div className="flex items-center gap-2 text-sm font-medium text-zinc-900 dark:text-zinc-100">
+          <span className="text-zinc-500 dark:text-zinc-400">{icon}</span>
           <span>{title}</span>
           {typeof count === "number" && (
-            <span className="text-[11px] font-normal text-zinc-400 bg-zinc-100 px-1.5 py-0.5 rounded-full">
+            <span className="text-[11px] font-normal text-zinc-400 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-full">
               {count}
             </span>
           )}
@@ -92,7 +92,11 @@ function AccordionSection({
           <ChevronRight className="w-4 h-4 text-zinc-400" />
         )}
       </button>
-      {open && <div className="px-3.5 pb-4 pt-1 border-t border-zinc-100 space-y-3">{children}</div>}
+      {open && (
+        <div className="px-3.5 pb-4 pt-1 border-t border-zinc-100 dark:border-zinc-800 space-y-3">
+          {children}
+        </div>
+      )}
     </div>
   );
 }
@@ -328,7 +332,7 @@ export function ContentEditor({
                 type="button"
                 disabled={polishingId === "summary" || !resume.basics.summary.trim()}
                 onClick={polishSummary}
-                className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium text-zinc-700 hover:bg-zinc-100 disabled:opacity-40"
+                className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40"
                 title="Tighten summary with AI (preserves all facts)"
               >
                 {polishingId === "summary" ? (
@@ -360,9 +364,9 @@ export function ContentEditor({
       >
         <div className="space-y-3 pt-2">
           {resume.experience.map((exp, idx) => (
-            <div key={exp.id} className="rounded-md border border-zinc-200 bg-zinc-50/50 p-3 space-y-2">
+            <div key={exp.id} className="rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/60 p-3 space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-zinc-700 truncate">
+                <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-200 truncate">
                   {exp.role || exp.company || `Position ${idx + 1}`}
                 </span>
                 <div className="flex items-center gap-0.5 shrink-0">
@@ -458,7 +462,7 @@ export function ContentEditor({
                       exp.bullets.filter((b) => b.trim()).length === 0
                     }
                     onClick={() => polishExperience(idx)}
-                    className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium text-zinc-700 hover:bg-zinc-200/70 disabled:opacity-40"
+                    className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 disabled:opacity-40"
                     title="Tighten bullets with AI (preserves facts & metrics)"
                   >
                     {polishingId === exp.id ? (
@@ -504,7 +508,7 @@ export function ContentEditor({
                 ],
               })
             }
-            className="w-full flex items-center justify-center gap-1.5 rounded-md border border-dashed border-zinc-300 py-2 text-xs font-medium text-zinc-600 hover:border-zinc-900 hover:text-zinc-900 transition-colors"
+            className="w-full flex items-center justify-center gap-1.5 rounded-md border border-dashed border-zinc-300 dark:border-zinc-700 py-2 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:border-zinc-900 dark:hover:border-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
           >
             <Plus className="w-3.5 h-3.5" /> Add Experience
           </button>
@@ -521,9 +525,9 @@ export function ContentEditor({
       >
         <div className="space-y-3 pt-2">
           {resume.education.map((edu, idx) => (
-            <div key={edu.id} className="rounded-md border border-zinc-200 bg-zinc-50/50 p-3 space-y-2">
+            <div key={edu.id} className="rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/60 p-3 space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-zinc-700 truncate">
+                <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-200 truncate">
                   {edu.institution || `Education ${idx + 1}`}
                 </span>
                 <div className="flex items-center gap-0.5 shrink-0">
@@ -646,7 +650,7 @@ export function ContentEditor({
                 ],
               })
             }
-            className="w-full flex items-center justify-center gap-1.5 rounded-md border border-dashed border-zinc-300 py-2 text-xs font-medium text-zinc-600 hover:border-zinc-900 hover:text-zinc-900 transition-colors"
+            className="w-full flex items-center justify-center gap-1.5 rounded-md border border-dashed border-zinc-300 dark:border-zinc-700 py-2 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:border-zinc-900 dark:hover:border-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
           >
             <Plus className="w-3.5 h-3.5" /> Add Education
           </button>
@@ -663,7 +667,7 @@ export function ContentEditor({
       >
         <div className="space-y-2.5 pt-2">
           {resume.skills.map((group, idx) => (
-            <div key={group.id} className="rounded-md border border-zinc-200 bg-zinc-50/50 p-3 space-y-2">
+            <div key={group.id} className="rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/60 p-3 space-y-2">
               <div className="flex items-center gap-1.5">
                 <input
                   className={inputCls}
@@ -733,7 +737,7 @@ export function ContentEditor({
                 ],
               })
             }
-            className="w-full flex items-center justify-center gap-1.5 rounded-md border border-dashed border-zinc-300 py-2 text-xs font-medium text-zinc-600 hover:border-zinc-900 hover:text-zinc-900 transition-colors"
+            className="w-full flex items-center justify-center gap-1.5 rounded-md border border-dashed border-zinc-300 dark:border-zinc-700 py-2 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:border-zinc-900 dark:hover:border-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
           >
             <Plus className="w-3.5 h-3.5" /> Add Skill Group
           </button>
@@ -750,9 +754,9 @@ export function ContentEditor({
       >
         <div className="space-y-3 pt-2">
           {resume.projects.map((proj, idx) => (
-            <div key={proj.id} className="rounded-md border border-zinc-200 bg-zinc-50/50 p-3 space-y-2">
+            <div key={proj.id} className="rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/60 p-3 space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-zinc-700 truncate">
+                <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-200 truncate">
                   {proj.name || `Project ${idx + 1}`}
                 </span>
                 <div className="flex items-center gap-0.5 shrink-0">
@@ -859,7 +863,7 @@ export function ContentEditor({
                 ],
               })
             }
-            className="w-full flex items-center justify-center gap-1.5 rounded-md border border-dashed border-zinc-300 py-2 text-xs font-medium text-zinc-600 hover:border-zinc-900 hover:text-zinc-900 transition-colors"
+            className="w-full flex items-center justify-center gap-1.5 rounded-md border border-dashed border-zinc-300 dark:border-zinc-700 py-2 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:border-zinc-900 dark:hover:border-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
           >
             <Plus className="w-3.5 h-3.5" /> Add Project
           </button>
@@ -876,7 +880,7 @@ export function ContentEditor({
       >
         <div className="space-y-2.5 pt-2">
           {resume.certifications.map((cert, idx) => (
-            <div key={cert.id} className="rounded-md border border-zinc-200 bg-zinc-50/50 p-3 space-y-2">
+            <div key={cert.id} className="rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/60 p-3 space-y-2">
               <div className="flex items-center gap-2">
                 <input
                   className={inputCls}
@@ -924,7 +928,7 @@ export function ContentEditor({
                 ],
               })
             }
-            className="w-full flex items-center justify-center gap-1.5 rounded-md border border-dashed border-zinc-300 py-2 text-xs font-medium text-zinc-600 hover:border-zinc-900 hover:text-zinc-900 transition-colors"
+            className="w-full flex items-center justify-center gap-1.5 rounded-md border border-dashed border-zinc-300 dark:border-zinc-700 py-2 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:border-zinc-900 dark:hover:border-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
           >
             <Plus className="w-3.5 h-3.5" /> Add Certification
           </button>
@@ -979,7 +983,7 @@ export function ContentEditor({
                 ],
               })
             }
-            className="w-full flex items-center justify-center gap-1.5 rounded-md border border-dashed border-zinc-300 py-2 text-xs font-medium text-zinc-600 hover:border-zinc-900 hover:text-zinc-900 transition-colors"
+            className="w-full flex items-center justify-center gap-1.5 rounded-md border border-dashed border-zinc-300 dark:border-zinc-700 py-2 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:border-zinc-900 dark:hover:border-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
           >
             <Plus className="w-3.5 h-3.5" /> Add Language
           </button>
@@ -996,7 +1000,7 @@ export function ContentEditor({
       >
         <div className="space-y-3 pt-2">
           {resume.customSections.map((sec, sIdx) => (
-            <div key={sec.id} className="rounded-md border border-zinc-200 bg-zinc-50/50 p-3 space-y-2">
+            <div key={sec.id} className="rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/60 p-3 space-y-2">
               <div className="flex items-center gap-1.5">
                 <input
                   className={inputCls}
@@ -1044,7 +1048,7 @@ export function ContentEditor({
                 </button>
               </div>
               {sec.items.map((item, iIdx) => (
-                <div key={item.id} className="rounded border border-zinc-200 bg-white p-2 space-y-1.5">
+                <div key={item.id} className="rounded border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-2 space-y-1.5">
                   <div className="grid grid-cols-2 gap-1.5">
                     <input
                       className={inputCls}
@@ -1111,7 +1115,7 @@ export function ContentEditor({
                 ],
               })
             }
-            className="w-full flex items-center justify-center gap-1.5 rounded-md border border-dashed border-zinc-300 py-2 text-xs font-medium text-zinc-600 hover:border-zinc-900 hover:text-zinc-900 transition-colors"
+            className="w-full flex items-center justify-center gap-1.5 rounded-md border border-dashed border-zinc-300 dark:border-zinc-700 py-2 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:border-zinc-900 dark:hover:border-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
           >
             <Plus className="w-3.5 h-3.5" /> Add Custom Section
           </button>
